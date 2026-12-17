@@ -3,7 +3,7 @@
 Plugin Name: MetaHotels - Core
 Plugin URI: https://www.jyothisjoy.com
 Description: The core engine for MetaHotels. Manages custom post types (Hotels, Rooms, Offers, etc.) and integrates seamlessly with Brevo for email and WhatsApp marketing. Features include smart country detection and reCAPTCHA v3 security.
-Version: 2.9.8.9
+Version: 2.9.9.0
 Author: Jyothis Joy
 Author URI: https://www.jyothisjoy.com
 License: GPLv2 or later
@@ -37,6 +37,7 @@ require_once plugin_dir_path(__FILE__) . 'lib/functions/vbg-elementor.php';
 require_once plugin_dir_path(__FILE__) . 'lib/functions/hero-preload.php';
 require_once plugin_dir_path(__FILE__) . 'lib/functions/popup-dialog-css.php';
 require_once plugin_dir_path(__FILE__) . 'lib/functions/entrance-first-paint.php';
+require_once plugin_dir_path(__FILE__) . 'lib/functions/hreflang-x-default.php';
 
 // Plugin Update Checker
 $puc_path = plugin_dir_path(__FILE__) . 'lib/plugin-update-checker/plugin-update-checker.php';

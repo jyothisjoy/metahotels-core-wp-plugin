@@ -109,6 +109,14 @@ function metahotels_core_register_settings() {
         'default' => 'blog',
         'sanitize_callback' => 'metahotels_sanitize_post_slug'
     ));
+
+    // Polylang hreflang x-default pointing at the English version. Off by
+    // default; see lib/functions/hreflang-x-default.php.
+    register_setting('metahotels_other_options', 'metahotels_enable_hreflang_x_default', array(
+        'type' => 'boolean',
+        'default' => false,
+        'sanitize_callback' => 'metahotels_sanitize_boolean'
+    ));
 }
 add_action('admin_init', 'metahotels_core_register_settings');
 
@@ -459,6 +467,38 @@ function metahotels_core_settings_page() {
                                     </p>
                                 <?php endif; ?>
                             </div>
+                        </div>
+                    </div>
+
+                    <div class="metahotels-card">
+                        <div class="metahotels-card-header">
+                            <h3 class="metahotels-card-title"><?php esc_html_e('Multilingual (Polylang)', 'metahotels-core'); ?></h3>
+                            <p class="metahotels-card-description"><?php esc_html_e('Language signals for search engines on sites translated with Polylang.', 'metahotels-core'); ?></p>
+                        </div>
+                        <div class="metahotels-card-content">
+                            <?php $hreflang_x_default_enabled = (bool) get_option('metahotels_enable_hreflang_x_default', false); ?>
+                            <div class="metahotels-switch-wrapper">
+                                <div class="metahotels-switch-label">
+                                    <span class="metahotels-switch-title">
+                                        <span class="dashicons dashicons-translation" style="font-size: 1.25rem; width: 1.25rem; height: 1.25rem; vertical-align: middle; margin-right: 0.5rem; color: #64748b;"></span>
+                                        <?php esc_html_e('Use English as the hreflang x-default', 'metahotels-core'); ?>
+                                    </span>
+                                    <span class="metahotels-switch-desc"><?php esc_html_e('Adds an hreflang="x-default" link pointing at the English version of each page, so search engines show English to visitors whose language the site does not offer. Applies only to pages that have an English translation.', 'metahotels-core'); ?></span>
+                                </div>
+                                <label class="metahotels-switch">
+                                    <input type="hidden" name="metahotels_enable_hreflang_x_default" value="0" />
+                                    <input type="checkbox"
+                                           name="metahotels_enable_hreflang_x_default"
+                                           value="1"
+                                           <?php checked($hreflang_x_default_enabled, true); ?> />
+                                    <span class="metahotels-slider"></span>
+                                </label>
+                            </div>
+                            <?php if (!function_exists('pll_languages_list')): ?>
+                                <p class="metahotels-helper-text" style="color:#b32d2e;">
+                                    <?php esc_html_e('Polylang is not active on this site, so this setting has no effect.', 'metahotels-core'); ?>
+                                </p>
+                            <?php endif; ?>
                         </div>
                     </div>
                 </div>
